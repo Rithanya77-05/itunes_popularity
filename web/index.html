@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131b">
+    <meta
+      name="description"
+      content="Explore measurable audio characteristics with ArtistPulse."
+    >
+    <title>ArtistPulse | Audio analysis</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ArtistPulse home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">ArtistPulse</span>
+        <span class="version-badge">v1.0</span>
+      </a>
+      <div class="header-actions">
+        <nav class="top-nav" aria-label="Main navigation">
+          <div class="nav-links" id="nav-links">
+            <a class="nav-link active" href="#analyze">Analyze</a>
+            <a class="nav-link" href="#modules">Modules</a>
+          </div>
+          <span class="service-indicator" id="service-indicator">
+            <span class="status-dot" aria-hidden="true"></span>
+            Connecting
+          </span>
+        </nav>
+        <button class="header-button" id="help-button" type="button" aria-haspopup="dialog">
+          Help
+        </button>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-controls="nav-links"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+        <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+          <div class="dialog-heading">
+            <div>
+              <p class="eyebrow">ARTISTPULSE v1.0</p>
+              <h2 id="help-title">About this analysis</h2>
+            </div>
+            <button class="icon-button" id="help-close" type="button" aria-label="Close help">
+              ×
+            </button>
+          </div>
+          <p>
+            ArtistPulse extracts measurable audio characteristics from the file
+            you choose. Uploads are processed by this service and temporary files
+            are discarded after analysis.
+          </p>
+          <p>
+            Genre prediction is unavailable until a compatible v1 model is
+            installed. Signal measurements are not genre predictions or
+            guarantees about listener perception.
+          </p>
+          <button class="secondary-button" id="help-done" type="button">Done</button>
+        </dialog>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" id="analyze">
+        <div>
+          <p class="eyebrow">MUSIC INTELLIGENCE · AUDIO ANALYSIS</p>
+          <h1>Explore what your audio is made of.</h1>
+          <p class="intro-copy">
+            Upload a short track to inspect signal-derived characteristics.
+            Genre prediction appears only when a compatible model is available.
+          </p>
+        </div>
+        <div class="intro-note">
+          <span class="note-icon" aria-hidden="true">↗</span>
+          <span>Analysis runs locally on this service.<br>Uploaded files are not retained.</span>
+        </div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Audio upload and model status">
+        <section class="panel upload-panel" aria-labelledby="upload-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">START AN ANALYSIS</p>
+              <h2 id="upload-title">Choose an audio file</h2>
+            </div>
+            <span class="step-number">01</span>
+          </div>
+
+          <form id="audio-form">
+            <label class="drop-zone" id="drop-zone" for="audio-file">
+              <input
+                id="audio-file"
+                name="file"
+                type="file"
+                accept=".wav,.mp3,.flac,.ogg,audio/*"
+                aria-describedby="upload-help"
+              >
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3" />
+                </svg>
+              </span>
+              <strong>Drop your audio here</strong>
+              <span class="drop-subtitle">or <span class="browse-link">browse files</span></span>
+              <span class="file-selection" id="file-selection">No file selected</span>
+            </label>
+            <p class="field-help" id="upload-help">
+              WAV, MP3, FLAC, or OGG · up to 25 MB · analyzed up to 30 seconds
+            </p>
+            <div class="preview-panel" id="preview-panel" hidden>
+              <audio id="preview-audio" preload="metadata"></audio>
+              <div class="player-controls" aria-label="Audio playback controls">
+                <button class="secondary-button" id="play-toggle" type="button" disabled>
+                  Play
+                </button>
+                <label class="volume-control" for="volume-control">
+                  <span>Volume</span>
+                  <input
+                    id="volume-control"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="1"
+                    aria-label="Playback volume"
+                    disabled
+                  >
+                </label>
+                <button class="secondary-button" id="stop-playback" type="button" disabled>
+                  Stop
+                </button>
+              </div>
+              <label class="seek-control" for="seek-control">
+                <span class="visually-hidden">Seek through audio</span>
+                <input
+                  id="seek-control"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="0"
+                  aria-label="Seek through audio"
+                  disabled
+                >
+                <output id="playback-time" for="seek-control">0:00 / 0:00</output>
+              </label>
+              <canvas
+                class="waveform"
+                id="waveform"
+                role="slider"
+                aria-label="Waveform seek position"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                aria-valuetext="0:00"
+                aria-disabled="true"
+                tabindex="-1"
+              ></canvas>
+              <p class="waveform-message" id="waveform-message" role="status" aria-live="polite">
+                Select a supported audio file to preview it.
+              </p>
+            </div>
+            <div class="upload-actions">
+              <p class="form-message" id="form-message" role="status" aria-live="polite">
+                Select a file to begin.
+              </p>
+              <div class="upload-buttons">
+                <button class="secondary-button" id="reset-analysis" type="button">
+                  Reset
+                </button>
+                <button class="primary-button" id="analyze-button" type="submit" disabled>
+                  <span class="button-label">Analyze audio</span>
+                  <span class="button-spinner" aria-hidden="true"></span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel model-panel" aria-labelledby="model-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">INFERENCE STATUS</p>
+              <h2 id="model-title">Genre model</h2>
+            </div>
+            <span class="model-badge" id="model-badge">Checking</span>
+          </div>
+          <div class="model-message" id="model-message" role="status" aria-live="polite">
+            Checking for a v1 model…
+          </div>
+          <div class="model-meta">
+            <div>
+              <span class="meta-label">Configured labels</span>
+              <strong id="genre-count">10 target genres</strong>
+            </div>
+            <div>
+              <span class="meta-label">Prediction confidence</span>
+              <strong id="confidence-status">Unavailable</strong>
+            </div>
+          </div>
+          <p class="fine-print">
+            Model confidence is not a guarantee of correctness. No model or
+            prediction is substituted when the v1 artifact is missing.
+          </p>
+        </aside>
+      </section>
+
+      <section class="results-section" id="analysis-results" hidden>
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">ANALYSIS OUTPUT</p>
+            <h2>Audio overview</h2>
+          </div>
+          <div class="result-actions">
+            <p class="result-filename" id="result-filename"></p>
+            <button class="secondary-button" id="download-report" type="button" disabled>
+              Download report
+            </button>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <article class="panel prediction-card">
+            <div class="card-title-row">
+              <div>
+                <p class="eyebrow">GENRE CLASSIFICATION</p>
+                <h3>Prediction</h3>
+              </div>
+              <span class="card-icon" aria-hidden="true">✳</span>
+            </div>
+            <div class="prediction-content">
+              <p class="prediction-label" id="prediction-label">Not available</p>
+              <p class="prediction-note" id="prediction-note">
+                Classification requires an installed v1 model.
+              </p>
+              <div class="confidence-row">
+                <span>Model confidence</span>
+                <strong id="prediction-confidence">Not available</strong>
+              </div>
+              <div class="alternatives" id="alternatives" hidden>
+                <span class="meta-label">Other model-ranked labels</span>
+                <div id="alternative-list"></div>
+              </div>
+            </div>
+            <p class="fine-print">
+              A model score describes model output; it does not guarantee the
+              true genre.
+            </p>
+          </article>
+
+          <article class="panel characteristics-card">
+            <div class="card-title-row">
+              <div>
+                <p class="eyebrow">SIGNAL-DERIVED</p>
+                <h3>Audio characteristics</h3>
+              </div>
+              <span class="card-icon" aria-hidden="true">≋</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="meta-label">Analyzed duration</span>
+                <strong id="duration-value">—</strong>
+              </div>
+              <div class="stat-item">
+                <span class="meta-label">Sample rate</span>
+                <strong id="sample-rate-value">—</strong>
+              </div>
+              <div class="stat-item">
+                <span class="meta-label">Estimated tempo</span>
+                <strong id="tempo-value">—</strong>
+              </div>
+            </div>
+            <div class="feature-chart-heading">
+              <span class="meta-label">Feature snapshot</span>
+              <span class="chart-caption">Relative within this upload</span>
+            </div>
+            <div class="feature-bars" id="feature-bars" aria-label="Audio feature values"></div>
+          </article>
+
+          <article class="panel explain-card">
+            <div class="card-title-row">
+              <div>
+                <p class="eyebrow">MODEL INTERPRETATION</p>
+                <h3>Why this result?</h3>
+              </div>
+              <span class="card-icon" aria-hidden="true">⌁</span>
+            </div>
+            <p class="muted-copy" id="explanation-message">
+              Per-track feature attribution is not available. No explanation
+              will be shown unless the active model returns one.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="modules-section" id="modules">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">BUILT TO GROW</p>
+            <h2>More music intelligence</h2>
+          </div>
+          <span class="section-caption">Inactive until implemented</span>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <span class="module-symbol" aria-hidden="true">◌</span>
+            <h3>Mood analysis</h3>
+            <p>Requires a rights-supported mood model and annotations.</p>
+            <span class="module-status">Not active</span>
+          </article>
+          <article class="module-card">
+            <span class="module-symbol" aria-hidden="true">⌘</span>
+            <h3>Similar tracks</h3>
+            <p>Requires a real track index and similarity representations.</p>
+            <span class="module-status">Not active</span>
+          </article>
+          <article class="module-card">
+            <span class="module-symbol" aria-hidden="true">◎</span>
+            <h3>Artist discovery</h3>
+            <p>Requires implemented artist-level data and ranking logic.</p>
+            <span class="module-status">Not active</span>
+          </article>
+          <article class="module-card">
+            <span class="module-symbol" aria-hidden="true">✧</span>
+            <h3>Music insights</h3>
+            <p>Insights will use measured features and verified model outputs.</p>
+            <span class="module-status">Not active</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>ArtistPulse <span class="footer-version">v1.0</span></span>
+      <span>Audio analysis is experimental and may not reflect listener perception.</span>
+    </footer>
+  </body>
+</html>

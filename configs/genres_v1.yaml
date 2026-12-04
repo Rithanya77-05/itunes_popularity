@@ -1,0 +1,29 @@
+project:
+  name: ArtistPulse
+  version: "1.0"
+  experiment: genre_v1
+  random_seed: 42
+
+genres:
+  - Electronic
+  - Experimental
+  - Folk
+  - Hip-Hop
+  - Instrumental
+  - International
+  - Pop
+  - Rock
+  - Classical
+  - Jazz
+
+model:
+  artifact: models/v1/genre_classifier.joblib
+  metadata: models/v1/genre_classifier_metadata.json
+
+upload:
+  max_bytes: 26214400
+  supported_extensions:
+    - .wav
+    - .mp3
+    - .flac
+    - .ogg

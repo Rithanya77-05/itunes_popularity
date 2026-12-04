@@ -1,0 +1,79 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Portable Tools
+tools/
+
+# Datasets & Raw Audio (never commit copyrighted/large audio)
+data/raw/
+data/processed/
+data/interim/
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.zip
+*.tar.gz
+
+# Experiment Tracking & Large Artifacts
+mlruns/
+mlartifacts/
+artifacts/
+models/
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.onnx
+
+# Logs & Temporary Files
+logs/
+*.log
+tmp/
+temp/
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+
+# Python environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Environment secrets
+.env
+.env.*
+
+# Raw and processed datasets / audio
+data/
+*.mp3
+*.wav
+*.flac
+*.ogg
+
+# Generated probe outputs
+artistpulse-direct-probe.json
+artistpulse-download-probe.json
+artistpulse_*_analysis.json
+
+# Temporary files
+*.tmp
+*.log

@@ -1,0 +1,3156 @@
+{
+  "phase": "week3_phase4_hyperparameter_comparison",
+  "generated_at_utc": "2026-11-28T10:05:06.204919+00:00",
+  "seed": 42,
+  "test_data_used": false,
+  "train_rows": 2138,
+  "validation_rows": 429,
+  "feature_count": 75,
+  "feature_columns": [
+    "mfcc_1_mean",
+    "mfcc_1_std",
+    "mfcc_2_mean",
+    "mfcc_2_std",
+    "mfcc_3_mean",
+    "mfcc_3_std",
+    "mfcc_4_mean",
+    "mfcc_4_std",
+    "mfcc_5_mean",
+    "mfcc_5_std",
+    "mfcc_6_mean",
+    "mfcc_6_std",
+    "mfcc_7_mean",
+    "mfcc_7_std",
+    "mfcc_8_mean",
+    "mfcc_8_std",
+    "mfcc_9_mean",
+    "mfcc_9_std",
+    "mfcc_10_mean",
+    "mfcc_10_std",
+    "mfcc_11_mean",
+    "mfcc_11_std",
+    "mfcc_12_mean",
+    "mfcc_12_std",
+    "mfcc_13_mean",
+    "mfcc_13_std",
+    "chroma_1_mean",
+    "chroma_1_std",
+    "chroma_2_mean",
+    "chroma_2_std",
+    "chroma_3_mean",
+    "chroma_3_std",
+    "chroma_4_mean",
+    "chroma_4_std",
+    "chroma_5_mean",
+    "chroma_5_std",
+    "chroma_6_mean",
+    "chroma_6_std",
+    "chroma_7_mean",
+    "chroma_7_std",
+    "chroma_8_mean",
+    "chroma_8_std",
+    "chroma_9_mean",
+    "chroma_9_std",
+    "chroma_10_mean",
+    "chroma_10_std",
+    "chroma_11_mean",
+    "chroma_11_std",
+    "chroma_12_mean",
+    "chroma_12_std",
+    "spectral_centroid_mean",
+    "spectral_centroid_std",
+    "spectral_bandwidth_mean",
+    "spectral_bandwidth_std",
+    "spectral_rolloff_mean",
+    "spectral_rolloff_std",
+    "spectral_contrast_1_mean",
+    "spectral_contrast_1_std",
+    "spectral_contrast_2_mean",
+    "spectral_contrast_2_std",
+    "spectral_contrast_3_mean",
+    "spectral_contrast_3_std",
+    "spectral_contrast_4_mean",
+    "spectral_contrast_4_std",
+    "spectral_contrast_5_mean",
+    "spectral_contrast_5_std",
+    "spectral_contrast_6_mean",
+    "spectral_contrast_6_std",
+    "spectral_contrast_7_mean",
+    "spectral_contrast_7_std",
+    "rms_mean",
+    "rms_std",
+    "zcr_mean",
+    "zcr_std",
+    "tempo_bpm"
+  ],
+  "classes": [
+    "Electronic",
+    "Experimental",
+    "Folk",
+    "Hip-Hop",
+    "Instrumental",
+    "International",
+    "Pop",
+    "Rock"
+  ],
+  "search_method": "Small prespecified configurations fit on training data and ranked by validation macro F1; validation was not used for preprocessing fits.",
+  "tested_candidates": [
+    {
+      "model": "LogisticRegression",
+      "variant": "C=0.1",
+      "parameters": {
+        "C": 0.1
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "LogisticRegression",
+        "parameters": {
+          "C": 0.1,
+          "class_weight": null,
+          "dual": false,
+          "max_iter": 2000,
+          "random_state": 42,
+          "solver": "lbfgs"
+        }
+      },
+      "training_time_sec": 0.14785949990618974,
+      "training_prediction_time_sec": 0.003857600037008524,
+      "validation_prediction_time_sec": 0.0020750999683514237,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.5210477081384471,
+        "macro_precision": 0.5104624884615054,
+        "macro_recall": 0.5209077990972499,
+        "macro_f1": 0.5112060466677006,
+        "weighted_f1": 0.5112847829290698,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5490196078431373,
+            "recall": 0.5263157894736842,
+            "f1": 0.5374280230326296,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 0.4574468085106383,
+            "recall": 0.3233082706766917,
+            "f1": 0.3788546255506608,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.6020066889632107,
+            "recall": 0.6716417910447762,
+            "f1": 0.6349206349206349,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.5825545171339563,
+            "recall": 0.6977611940298507,
+            "f1": 0.634974533106961,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 0.48046875,
+            "recall": 0.462406015037594,
+            "f1": 0.47126436781609193,
+            "support": 266
+          },
+          "International": {
+            "precision": 0.4856115107913669,
+            "recall": 0.5018587360594795,
+            "f1": 0.4936014625228519,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 0.3768844221105528,
+            "recall": 0.2798507462686567,
+            "f1": 0.32119914346895073,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.5497076023391813,
+            "recall": 0.704119850187266,
+            "f1": 0.6174055829228243,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            140,
+            14,
+            5,
+            42,
+            14,
+            21,
+            15,
+            15
+          ],
+          [
+            14,
+            86,
+            25,
+            16,
+            41,
+            33,
+            19,
+            32
+          ],
+          [
+            0,
+            7,
+            180,
+            6,
+            24,
+            14,
+            24,
+            13
+          ],
+          [
+            33,
+            6,
+            2,
+            187,
+            6,
+            14,
+            8,
+            12
+          ],
+          [
+            13,
+            31,
+            28,
+            6,
+            123,
+            14,
+            24,
+            27
+          ],
+          [
+            20,
+            21,
+            21,
+            31,
+            8,
+            135,
+            18,
+            15
+          ],
+          [
+            26,
+            13,
+            26,
+            24,
+            27,
+            37,
+            75,
+            40
+          ],
+          [
+            9,
+            10,
+            12,
+            9,
+            13,
+            10,
+            16,
+            188
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.46153846153846156,
+        "macro_precision": 0.44349346590007466,
+        "macro_recall": 0.4607791754018169,
+        "macro_f1": 0.4480603415878143,
+        "weighted_f1": 0.4486949383872131,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5409836065573771,
+            "recall": 0.6111111111111112,
+            "f1": 0.5739130434782609,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.325,
+            "recall": 0.24074074074074073,
+            "f1": 0.2765957446808511,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5423728813559322,
+            "recall": 0.5925925925925926,
+            "f1": 0.5663716814159292,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.5272727272727272,
+            "recall": 0.5471698113207547,
+            "f1": 0.5370370370370371,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.45454545454545453,
+            "recall": 0.37037037037037035,
+            "f1": 0.40816326530612246,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.2978723404255319,
+            "recall": 0.2641509433962264,
+            "f1": 0.28,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.2653061224489796,
+            "recall": 0.24528301886792453,
+            "f1": 0.2549019607843137,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.5945945945945946,
+            "recall": 0.8148148148148148,
+            "f1": 0.6875,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            33,
+            1,
+            2,
+            11,
+            3,
+            1,
+            2,
+            1
+          ],
+          [
+            5,
+            13,
+            6,
+            4,
+            7,
+            9,
+            5,
+            5
+          ],
+          [
+            1,
+            2,
+            32,
+            0,
+            6,
+            2,
+            8,
+            3
+          ],
+          [
+            5,
+            4,
+            0,
+            29,
+            1,
+            10,
+            2,
+            2
+          ],
+          [
+            4,
+            8,
+            6,
+            0,
+            20,
+            1,
+            3,
+            12
+          ],
+          [
+            6,
+            6,
+            5,
+            8,
+            3,
+            14,
+            10,
+            1
+          ],
+          [
+            6,
+            6,
+            7,
+            3,
+            3,
+            9,
+            13,
+            6
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            6,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "model": "LogisticRegression",
+      "variant": "C=10",
+      "parameters": {
+        "C": 10.0
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "LogisticRegression",
+        "parameters": {
+          "C": 10.0,
+          "class_weight": null,
+          "dual": false,
+          "max_iter": 2000,
+          "random_state": 42,
+          "solver": "lbfgs"
+        }
+      },
+      "training_time_sec": 0.4477196999359876,
+      "training_prediction_time_sec": 0.0036204999778419733,
+      "validation_prediction_time_sec": 0.001596700050868094,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.5378858746492049,
+        "macro_precision": 0.5305728485455968,
+        "macro_recall": 0.5377743012159909,
+        "macro_f1": 0.5317284267713378,
+        "weighted_f1": 0.5317898795887339,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5551330798479087,
+            "recall": 0.5488721804511278,
+            "f1": 0.5519848771266541,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 0.4876847290640394,
+            "recall": 0.37218045112781956,
+            "f1": 0.42217484008528783,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.6198630136986302,
+            "recall": 0.6753731343283582,
+            "f1": 0.6464285714285715,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.6103896103896104,
+            "recall": 0.7014925373134329,
+            "f1": 0.6527777777777778,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 0.5119047619047619,
+            "recall": 0.4849624060150376,
+            "f1": 0.4980694980694981,
+            "support": 266
+          },
+          "International": {
+            "precision": 0.5055762081784386,
+            "recall": 0.5055762081784386,
+            "f1": 0.5055762081784386,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 0.3852813852813853,
+            "recall": 0.332089552238806,
+            "f1": 0.35671342685370744,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.56875,
+            "recall": 0.6816479400749064,
+            "f1": 0.6201022146507666,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            146,
+            14,
+            3,
+            40,
+            14,
+            18,
+            23,
+            8
+          ],
+          [
+            12,
+            99,
+            26,
+            17,
+            35,
+            28,
+            22,
+            27
+          ],
+          [
+            0,
+            12,
+            181,
+            5,
+            19,
+            14,
+            25,
+            12
+          ],
+          [
+            33,
+            6,
+            2,
+            188,
+            6,
+            16,
+            8,
+            9
+          ],
+          [
+            14,
+            26,
+            29,
+            5,
+            129,
+            12,
+            25,
+            26
+          ],
+          [
+            23,
+            20,
+            18,
+            26,
+            10,
+            136,
+            20,
+            16
+          ],
+          [
+            25,
+            14,
+            25,
+            16,
+            26,
+            33,
+            89,
+            40
+          ],
+          [
+            10,
+            12,
+            8,
+            11,
+            13,
+            12,
+            19,
+            182
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4522144522144522,
+        "macro_precision": 0.4369078639050171,
+        "macro_recall": 0.4515635918937806,
+        "macro_f1": 0.4420511339355264,
+        "weighted_f1": 0.4426489232100142,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5178571428571429,
+            "recall": 0.5370370370370371,
+            "f1": 0.5272727272727272,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.2926829268292683,
+            "recall": 0.2222222222222222,
+            "f1": 0.25263157894736843,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5614035087719298,
+            "recall": 0.5925925925925926,
+            "f1": 0.5765765765765766,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.4915254237288136,
+            "recall": 0.5471698113207547,
+            "f1": 0.5178571428571429,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.45098039215686275,
+            "recall": 0.42592592592592593,
+            "f1": 0.4380952380952381,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.28,
+            "recall": 0.2641509433962264,
+            "f1": 0.27184466019417475,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.2978723404255319,
+            "recall": 0.2641509433962264,
+            "f1": 0.28,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.6029411764705882,
+            "recall": 0.7592592592592593,
+            "f1": 0.6721311475409836,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            29,
+            3,
+            2,
+            12,
+            4,
+            1,
+            2,
+            1
+          ],
+          [
+            8,
+            12,
+            6,
+            2,
+            7,
+            11,
+            4,
+            4
+          ],
+          [
+            1,
+            2,
+            32,
+            0,
+            6,
+            1,
+            8,
+            4
+          ],
+          [
+            4,
+            5,
+            0,
+            29,
+            1,
+            12,
+            0,
+            2
+          ],
+          [
+            4,
+            4,
+            5,
+            2,
+            23,
+            1,
+            4,
+            11
+          ],
+          [
+            5,
+            5,
+            5,
+            8,
+            6,
+            14,
+            9,
+            1
+          ],
+          [
+            4,
+            7,
+            6,
+            6,
+            4,
+            8,
+            14,
+            4
+          ],
+          [
+            1,
+            3,
+            1,
+            0,
+            0,
+            2,
+            6,
+            41
+          ]
+        ]
+      }
+    },
+    {
+      "model": "RandomForest",
+      "variant": "regularized-200",
+      "parameters": {
+        "n_estimators": 200,
+        "max_depth": 15,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      },
+      "configuration": {
+        "estimator": "RandomForestClassifier",
+        "parameters": {
+          "class_weight": null,
+          "max_depth": 15,
+          "max_features": "sqrt",
+          "min_samples_leaf": 2,
+          "min_samples_split": 5,
+          "n_estimators": 200,
+          "n_jobs": 4,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 0.7447495999513194,
+      "training_prediction_time_sec": 0.06965950003359467,
+      "validation_prediction_time_sec": 0.04877739993389696,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.9981290926099158,
+        "macro_precision": 0.9981412639405205,
+        "macro_recall": 0.9981342892477824,
+        "macro_f1": 0.9981325650746387,
+        "weighted_f1": 0.9981290860609767,
+        "per_class": {
+          "Electronic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.9962825278810409,
+            "recall": 1.0,
+            "f1": 0.9981378026070763,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.9962825278810409,
+            "recall": 1.0,
+            "f1": 0.9981378026070763,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 1.0,
+            "recall": 0.9962406015037594,
+            "f1": 0.9981167608286252,
+            "support": 266
+          },
+          "International": {
+            "precision": 1.0,
+            "recall": 0.9925650557620818,
+            "f1": 0.996268656716418,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 1.0,
+            "recall": 0.996268656716418,
+            "f1": 0.9981308411214953,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.9925650557620818,
+            "recall": 1.0,
+            "f1": 0.996268656716418,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            266,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            266,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            268,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            268,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            265,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            267,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            267,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            267
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.45454545454545453,
+        "macro_precision": 0.4482194806013322,
+        "macro_recall": 0.45405310971348706,
+        "macro_f1": 0.43815450032843434,
+        "weighted_f1": 0.438585760002925,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5094339622641509,
+            "recall": 0.5,
+            "f1": 0.5046728971962616,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.4444444444444444,
+            "recall": 0.14814814814814814,
+            "f1": 0.2222222222222222,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5625,
+            "recall": 0.6666666666666666,
+            "f1": 0.6101694915254238,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.45,
+            "recall": 0.5094339622641509,
+            "f1": 0.4778761061946903,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.4716981132075472,
+            "recall": 0.46296296296296297,
+            "f1": 0.4672897196261682,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.3333333333333333,
+            "recall": 0.2830188679245283,
+            "f1": 0.30612244897959184,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3584905660377358,
+            "f1": 0.34545454545454546,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.4810126582278481,
+            "recall": 0.7037037037037037,
+            "f1": 0.5714285714285714,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            27,
+            0,
+            2,
+            12,
+            2,
+            4,
+            5,
+            2
+          ],
+          [
+            5,
+            8,
+            7,
+            5,
+            9,
+            9,
+            3,
+            8
+          ],
+          [
+            1,
+            0,
+            36,
+            0,
+            5,
+            3,
+            7,
+            2
+          ],
+          [
+            10,
+            0,
+            0,
+            27,
+            1,
+            8,
+            4,
+            3
+          ],
+          [
+            2,
+            4,
+            6,
+            1,
+            25,
+            0,
+            6,
+            10
+          ],
+          [
+            5,
+            1,
+            6,
+            9,
+            4,
+            15,
+            4,
+            9
+          ],
+          [
+            1,
+            2,
+            7,
+            5,
+            7,
+            5,
+            19,
+            7
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            0,
+            1,
+            9,
+            38
+          ]
+        ]
+      }
+    },
+    {
+      "model": "RandomForest",
+      "variant": "larger-500",
+      "parameters": {
+        "n_estimators": 500,
+        "max_depth": 25,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 0.5
+      },
+      "configuration": {
+        "estimator": "RandomForestClassifier",
+        "parameters": {
+          "class_weight": null,
+          "max_depth": 25,
+          "max_features": 0.5,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "n_estimators": 500,
+          "n_jobs": 4,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 5.960776500054635,
+      "training_prediction_time_sec": 0.15770480001810938,
+      "validation_prediction_time_sec": 0.10035960003733635,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "Electronic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 266
+          },
+          "International": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            266,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            266,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            268,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            268,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            266,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            269,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            268,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            267
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.48951048951048953,
+        "macro_precision": 0.47491095968926517,
+        "macro_recall": 0.48921208944793854,
+        "macro_f1": 0.4724445343269843,
+        "weighted_f1": 0.4726380523263084,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5517241379310345,
+            "recall": 0.5925925925925926,
+            "f1": 0.5714285714285714,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.35,
+            "recall": 0.12962962962962962,
+            "f1": 0.1891891891891892,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5223880597014925,
+            "recall": 0.6481481481481481,
+            "f1": 0.5785123966942148,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.5882352941176471,
+            "recall": 0.5660377358490566,
+            "f1": 0.5769230769230769,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.49019607843137253,
+            "recall": 0.46296296296296297,
+            "f1": 0.47619047619047616,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.3617021276595745,
+            "recall": 0.32075471698113206,
+            "f1": 0.34,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.3870967741935484,
+            "recall": 0.4528301886792453,
+            "f1": 0.41739130434782606,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.547945205479452,
+            "recall": 0.7407407407407407,
+            "f1": 0.6299212598425197,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            32,
+            1,
+            2,
+            8,
+            2,
+            3,
+            5,
+            1
+          ],
+          [
+            6,
+            7,
+            8,
+            3,
+            10,
+            8,
+            5,
+            7
+          ],
+          [
+            1,
+            0,
+            35,
+            0,
+            6,
+            4,
+            7,
+            1
+          ],
+          [
+            9,
+            1,
+            1,
+            30,
+            1,
+            7,
+            2,
+            2
+          ],
+          [
+            1,
+            4,
+            6,
+            1,
+            25,
+            1,
+            5,
+            11
+          ],
+          [
+            5,
+            2,
+            7,
+            6,
+            3,
+            17,
+            6,
+            7
+          ],
+          [
+            3,
+            2,
+            8,
+            2,
+            4,
+            6,
+            24,
+            4
+          ],
+          [
+            1,
+            3,
+            0,
+            1,
+            0,
+            1,
+            8,
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "model": "LinearSVM",
+      "variant": "C=0.1",
+      "parameters": {
+        "C": 0.1
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "LinearSVC",
+        "parameters": {
+          "C": 0.1,
+          "class_weight": null,
+          "dual": "auto",
+          "max_iter": 10000,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 0.2486014999449253,
+      "training_prediction_time_sec": 0.0034120000200346112,
+      "validation_prediction_time_sec": 0.0018478999845683575,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.519644527595884,
+        "macro_precision": 0.5054801719232427,
+        "macro_recall": 0.519569700596808,
+        "macro_f1": 0.4991664773101031,
+        "weighted_f1": 0.49919610354608934,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5373665480427047,
+            "recall": 0.5676691729323309,
+            "f1": 0.5521023765996343,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 0.4906832298136646,
+            "recall": 0.29699248120300753,
+            "f1": 0.3700234192037471,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.5748502994011976,
+            "recall": 0.7164179104477612,
+            "f1": 0.6378737541528239,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.5594202898550724,
+            "recall": 0.7201492537313433,
+            "f1": 0.6296900489396411,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 0.48854961832061067,
+            "recall": 0.48120300751879697,
+            "f1": 0.48484848484848486,
+            "support": 266
+          },
+          "International": {
+            "precision": 0.5,
+            "recall": 0.4721189591078067,
+            "f1": 0.48565965583174,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 0.3826086956521739,
+            "recall": 0.16417910447761194,
+            "f1": 0.2297650130548303,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.5103626943005182,
+            "recall": 0.7378277153558053,
+            "f1": 0.6033690658499234,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            151,
+            10,
+            7,
+            45,
+            12,
+            15,
+            13,
+            13
+          ],
+          [
+            19,
+            79,
+            30,
+            16,
+            43,
+            27,
+            11,
+            41
+          ],
+          [
+            1,
+            6,
+            192,
+            9,
+            20,
+            11,
+            10,
+            19
+          ],
+          [
+            33,
+            5,
+            3,
+            193,
+            6,
+            12,
+            6,
+            10
+          ],
+          [
+            15,
+            21,
+            33,
+            8,
+            128,
+            16,
+            15,
+            30
+          ],
+          [
+            25,
+            20,
+            22,
+            36,
+            9,
+            127,
+            10,
+            20
+          ],
+          [
+            27,
+            14,
+            35,
+            26,
+            29,
+            37,
+            44,
+            56
+          ],
+          [
+            10,
+            6,
+            12,
+            12,
+            15,
+            9,
+            6,
+            197
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4568764568764569,
+        "macro_precision": 0.4333646337322808,
+        "macro_recall": 0.4561932215234102,
+        "macro_f1": 0.4350713372682066,
+        "weighted_f1": 0.43558307401147944,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.4727272727272727,
+            "recall": 0.48148148148148145,
+            "f1": 0.47706422018348627,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.3235294117647059,
+            "recall": 0.2037037037037037,
+            "f1": 0.25,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5151515151515151,
+            "recall": 0.6296296296296297,
+            "f1": 0.5666666666666667,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6037735849056604,
+            "f1": 0.5289256198347108,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.4444444444444444,
+            "recall": 0.4444444444444444,
+            "f1": 0.4444444444444444,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.35714285714285715,
+            "recall": 0.2830188679245283,
+            "f1": 0.3157894736842105,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.3333333333333333,
+            "recall": 0.18867924528301888,
+            "f1": 0.24096385542168675,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.55,
+            "recall": 0.8148148148148148,
+            "f1": 0.6567164179104478,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            26,
+            3,
+            2,
+            15,
+            4,
+            1,
+            2,
+            1
+          ],
+          [
+            8,
+            11,
+            8,
+            5,
+            7,
+            8,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            34,
+            0,
+            7,
+            0,
+            4,
+            6
+          ],
+          [
+            5,
+            3,
+            1,
+            32,
+            1,
+            9,
+            0,
+            2
+          ],
+          [
+            4,
+            4,
+            7,
+            0,
+            24,
+            0,
+            2,
+            13
+          ],
+          [
+            5,
+            5,
+            7,
+            8,
+            4,
+            15,
+            6,
+            3
+          ],
+          [
+            5,
+            5,
+            6,
+            7,
+            6,
+            8,
+            10,
+            6
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "model": "LinearSVM",
+      "variant": "C=10",
+      "parameters": {
+        "C": 10.0
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "LinearSVC",
+        "parameters": {
+          "C": 10.0,
+          "class_weight": null,
+          "dual": "auto",
+          "max_iter": 10000,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 0.2956520998850465,
+      "training_prediction_time_sec": 0.003662200062535703,
+      "validation_prediction_time_sec": 0.0015442000003531575,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.5252572497661365,
+        "macro_precision": 0.5109099240774257,
+        "macro_recall": 0.5251755023313502,
+        "macro_f1": 0.5070587565022606,
+        "weighted_f1": 0.5070896004664557,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5401459854014599,
+            "recall": 0.556390977443609,
+            "f1": 0.5481481481481482,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 0.5,
+            "recall": 0.3233082706766917,
+            "f1": 0.3926940639269406,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.5791044776119403,
+            "recall": 0.7238805970149254,
+            "f1": 0.6434494195688225,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.5672514619883041,
+            "recall": 0.7238805970149254,
+            "f1": 0.6360655737704918,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 0.49034749034749037,
+            "recall": 0.4774436090225564,
+            "f1": 0.4838095238095238,
+            "support": 266
+          },
+          "International": {
+            "precision": 0.5039370078740157,
+            "recall": 0.4758364312267658,
+            "f1": 0.4894837476099426,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 0.3769230769230769,
+            "recall": 0.1828358208955224,
+            "f1": 0.24623115577889448,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.5295698924731183,
+            "recall": 0.7378277153558053,
+            "f1": 0.6165884194053208,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            11,
+            6,
+            44,
+            14,
+            15,
+            18,
+            10
+          ],
+          [
+            17,
+            86,
+            31,
+            17,
+            41,
+            26,
+            12,
+            36
+          ],
+          [
+            1,
+            6,
+            194,
+            9,
+            19,
+            10,
+            11,
+            18
+          ],
+          [
+            31,
+            6,
+            4,
+            194,
+            6,
+            11,
+            6,
+            10
+          ],
+          [
+            15,
+            22,
+            33,
+            9,
+            127,
+            16,
+            15,
+            29
+          ],
+          [
+            24,
+            20,
+            23,
+            34,
+            10,
+            128,
+            13,
+            17
+          ],
+          [
+            28,
+            15,
+            32,
+            24,
+            27,
+            38,
+            49,
+            55
+          ],
+          [
+            10,
+            6,
+            12,
+            11,
+            15,
+            10,
+            6,
+            197
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4568764568764569,
+        "macro_precision": 0.433544225457111,
+        "macro_recall": 0.4562368972746331,
+        "macro_f1": 0.4355538435927478,
+        "weighted_f1": 0.43606510294305234,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.4727272727272727,
+            "recall": 0.48148148148148145,
+            "f1": 0.47706422018348627,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.34375,
+            "recall": 0.2037037037037037,
+            "f1": 0.2558139534883721,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5147058823529411,
+            "recall": 0.6481481481481481,
+            "f1": 0.5737704918032787,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.4714285714285714,
+            "recall": 0.6226415094339622,
+            "f1": 0.5365853658536586,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.4423076923076923,
+            "recall": 0.42592592592592593,
+            "f1": 0.4339622641509434,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.34146341463414637,
+            "recall": 0.2641509433962264,
+            "f1": 0.2978723404255319,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.3235294117647059,
+            "recall": 0.20754716981132076,
+            "f1": 0.25287356321839083,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.5584415584415584,
+            "recall": 0.7962962962962963,
+            "f1": 0.6564885496183206,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            26,
+            3,
+            2,
+            15,
+            4,
+            1,
+            2,
+            1
+          ],
+          [
+            8,
+            11,
+            7,
+            5,
+            7,
+            8,
+            3,
+            5
+          ],
+          [
+            1,
+            2,
+            35,
+            0,
+            6,
+            0,
+            5,
+            5
+          ],
+          [
+            4,
+            3,
+            1,
+            33,
+            1,
+            9,
+            0,
+            2
+          ],
+          [
+            5,
+            2,
+            8,
+            1,
+            23,
+            0,
+            2,
+            13
+          ],
+          [
+            5,
+            5,
+            8,
+            8,
+            4,
+            14,
+            7,
+            2
+          ],
+          [
+            5,
+            4,
+            6,
+            7,
+            6,
+            8,
+            11,
+            6
+          ],
+          [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            4,
+            43
+          ]
+        ]
+      }
+    },
+    {
+      "model": "RBFSVM",
+      "variant": "C=0.1-gamma=scale",
+      "parameters": {
+        "C": 0.1,
+        "gamma": "scale"
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "SVC",
+        "parameters": {
+          "C": 0.1,
+          "class_weight": null,
+          "gamma": "scale",
+          "kernel": "rbf",
+          "max_iter": -1,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 0.258568900055252,
+      "training_prediction_time_sec": 0.4079365999205038,
+      "validation_prediction_time_sec": 0.08607820002362132,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.47801683816651075,
+        "macro_precision": 0.4876532194835658,
+        "macro_recall": 0.47801920097887185,
+        "macro_f1": 0.46721031268197777,
+        "weighted_f1": 0.4672281418520176,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5088495575221239,
+            "recall": 0.4323308270676692,
+            "f1": 0.46747967479674796,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 0.591304347826087,
+            "recall": 0.2556390977443609,
+            "f1": 0.3569553805774278,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.5415282392026578,
+            "recall": 0.6082089552238806,
+            "f1": 0.5729349736379613,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.5419354838709678,
+            "recall": 0.6268656716417911,
+            "f1": 0.5813148788927336,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 0.39361702127659576,
+            "recall": 0.556390977443609,
+            "f1": 0.46105919003115264,
+            "support": 266
+          },
+          "International": {
+            "precision": 0.49714285714285716,
+            "recall": 0.32342007434944237,
+            "f1": 0.3918918918918919,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 0.32684824902723736,
+            "recall": 0.31343283582089554,
+            "f1": 0.32,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.5,
+            "recall": 0.7078651685393258,
+            "f1": 0.586046511627907,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            115,
+            13,
+            6,
+            37,
+            35,
+            15,
+            23,
+            22
+          ],
+          [
+            13,
+            68,
+            23,
+            20,
+            65,
+            22,
+            20,
+            35
+          ],
+          [
+            0,
+            0,
+            163,
+            7,
+            50,
+            8,
+            25,
+            15
+          ],
+          [
+            39,
+            5,
+            4,
+            168,
+            6,
+            12,
+            16,
+            18
+          ],
+          [
+            8,
+            13,
+            27,
+            5,
+            148,
+            9,
+            23,
+            33
+          ],
+          [
+            24,
+            4,
+            35,
+            41,
+            22,
+            87,
+            38,
+            18
+          ],
+          [
+            17,
+            11,
+            32,
+            25,
+            35,
+            16,
+            84,
+            48
+          ],
+          [
+            10,
+            1,
+            11,
+            7,
+            15,
+            6,
+            28,
+            189
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4195804195804196,
+        "macro_precision": 0.3980729570351075,
+        "macro_recall": 0.4191125087351502,
+        "macro_f1": 0.39609644705053704,
+        "weighted_f1": 0.39638793786831494,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5,
+            "recall": 0.42592592592592593,
+            "f1": 0.46,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.25,
+            "recall": 0.07407407407407407,
+            "f1": 0.11428571428571428,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5245901639344263,
+            "recall": 0.5925925925925926,
+            "f1": 0.5565217391304348,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.5555555555555556,
+            "recall": 0.5660377358490566,
+            "f1": 0.5607476635514018,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.33766233766233766,
+            "recall": 0.48148148148148145,
+            "f1": 0.3969465648854962,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.23529411764705882,
+            "recall": 0.1509433962264151,
+            "f1": 0.1839080459770115,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.3,
+            "recall": 0.33962264150943394,
+            "f1": 0.3185840707964602,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.48148148148148145,
+            "recall": 0.7222222222222222,
+            "f1": 0.5777777777777777,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            23,
+            4,
+            0,
+            7,
+            6,
+            4,
+            8,
+            2
+          ],
+          [
+            7,
+            4,
+            5,
+            4,
+            15,
+            9,
+            2,
+            8
+          ],
+          [
+            0,
+            1,
+            32,
+            1,
+            13,
+            0,
+            6,
+            1
+          ],
+          [
+            6,
+            0,
+            0,
+            30,
+            1,
+            7,
+            4,
+            5
+          ],
+          [
+            1,
+            3,
+            7,
+            0,
+            26,
+            0,
+            6,
+            11
+          ],
+          [
+            5,
+            2,
+            10,
+            7,
+            6,
+            8,
+            6,
+            9
+          ],
+          [
+            3,
+            1,
+            7,
+            5,
+            7,
+            6,
+            18,
+            6
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            3,
+            0,
+            10,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "model": "RBFSVM",
+      "variant": "C=10-gamma=scale",
+      "parameters": {
+        "C": 10.0,
+        "gamma": "scale"
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "SVC",
+        "parameters": {
+          "C": 10.0,
+          "class_weight": null,
+          "gamma": "scale",
+          "kernel": "rbf",
+          "max_iter": -1,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 0.33875969995278865,
+      "training_prediction_time_sec": 0.39335489994846284,
+      "validation_prediction_time_sec": 0.09441779996268451,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.9934518241347053,
+        "macro_precision": 0.9935571338636362,
+        "macro_recall": 0.9934508026293887,
+        "macro_f1": 0.993463517662013,
+        "weighted_f1": 0.9934610017218534,
+        "per_class": {
+          "Electronic": {
+            "precision": 1.0,
+            "recall": 0.9962406015037594,
+            "f1": 0.9981167608286252,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 1.0,
+            "recall": 0.981203007518797,
+            "f1": 0.9905123339658444,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.9925373134328358,
+            "recall": 0.9925373134328358,
+            "f1": 0.9925373134328358,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.988929889298893,
+            "recall": 1.0,
+            "f1": 0.9944341372912802,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 1.0,
+            "recall": 0.9962406015037594,
+            "f1": 0.9981167608286252,
+            "support": 266
+          },
+          "International": {
+            "precision": 1.0,
+            "recall": 0.9888475836431226,
+            "f1": 0.994392523364486,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 0.9925373134328358,
+            "recall": 0.9925373134328358,
+            "f1": 0.9925373134328358,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.9744525547445255,
+            "recall": 1.0,
+            "f1": 0.9870609981515711,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            265,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            261,
+            2,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            266,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            268,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            265,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            266,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            266,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            267
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4568764568764569,
+        "macro_precision": 0.448187202002384,
+        "macro_recall": 0.4560621942697414,
+        "macro_f1": 0.44826002887455424,
+        "weighted_f1": 0.4487721543898013,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.4444444444444444,
+            "recall": 0.5185185185185185,
+            "f1": 0.47863247863247865,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.35714285714285715,
+            "recall": 0.37037037037037035,
+            "f1": 0.36363636363636365,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.47619047619047616,
+            "recall": 0.5555555555555556,
+            "f1": 0.5128205128205128,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.5208333333333334,
+            "recall": 0.4716981132075472,
+            "f1": 0.49504950495049505,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.43859649122807015,
+            "recall": 0.46296296296296297,
+            "f1": 0.45045045045045046,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.35294117647058826,
+            "recall": 0.22641509433962265,
+            "f1": 0.27586206896551724,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.3953488372093023,
+            "recall": 0.32075471698113206,
+            "f1": 0.3541666666666667,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.6,
+            "recall": 0.7222222222222222,
+            "f1": 0.6554621848739496,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            28,
+            4,
+            1,
+            12,
+            4,
+            1,
+            3,
+            1
+          ],
+          [
+            4,
+            20,
+            6,
+            3,
+            8,
+            5,
+            2,
+            6
+          ],
+          [
+            0,
+            6,
+            30,
+            1,
+            8,
+            0,
+            5,
+            4
+          ],
+          [
+            7,
+            4,
+            0,
+            25,
+            1,
+            12,
+            3,
+            1
+          ],
+          [
+            5,
+            4,
+            9,
+            0,
+            25,
+            0,
+            3,
+            8
+          ],
+          [
+            9,
+            12,
+            5,
+            6,
+            3,
+            12,
+            5,
+            1
+          ],
+          [
+            7,
+            5,
+            10,
+            1,
+            5,
+            3,
+            17,
+            5
+          ],
+          [
+            3,
+            1,
+            2,
+            0,
+            3,
+            1,
+            5,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "model": "RBFSVM",
+      "variant": "C=1-gamma=0.01",
+      "parameters": {
+        "C": 1.0,
+        "gamma": 0.01
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "SVC",
+        "parameters": {
+          "C": 1.0,
+          "class_weight": null,
+          "gamma": 0.01,
+          "kernel": "rbf",
+          "max_iter": -1,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 0.21520330000203103,
+      "training_prediction_time_sec": 0.4010192999849096,
+      "validation_prediction_time_sec": 0.09084209997672588,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.6791393826005613,
+        "macro_precision": 0.6816452185759945,
+        "macro_recall": 0.6791224715819169,
+        "macro_f1": 0.677246468676224,
+        "weighted_f1": 0.6772058634070198,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.7047970479704797,
+            "recall": 0.7180451127819549,
+            "f1": 0.7113594040968343,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 0.7846153846153846,
+            "recall": 0.575187969924812,
+            "f1": 0.6637744034707158,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 0.7010309278350515,
+            "recall": 0.7611940298507462,
+            "f1": 0.7298747763864043,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 0.6915254237288135,
+            "recall": 0.7611940298507462,
+            "f1": 0.7246891651865008,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 0.6946564885496184,
+            "recall": 0.6842105263157895,
+            "f1": 0.6893939393939394,
+            "support": 266
+          },
+          "International": {
+            "precision": 0.6753731343283582,
+            "recall": 0.6728624535315985,
+            "f1": 0.6741154562383612,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 0.5578512396694215,
+            "recall": 0.503731343283582,
+            "f1": 0.5294117647058824,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.643312101910828,
+            "recall": 0.7565543071161048,
+            "f1": 0.6953528399311532,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            191,
+            4,
+            2,
+            23,
+            18,
+            9,
+            13,
+            6
+          ],
+          [
+            6,
+            153,
+            21,
+            11,
+            18,
+            19,
+            17,
+            21
+          ],
+          [
+            0,
+            4,
+            204,
+            4,
+            12,
+            12,
+            22,
+            10
+          ],
+          [
+            30,
+            1,
+            2,
+            204,
+            4,
+            8,
+            5,
+            14
+          ],
+          [
+            5,
+            12,
+            15,
+            7,
+            182,
+            9,
+            15,
+            21
+          ],
+          [
+            16,
+            4,
+            17,
+            25,
+            2,
+            181,
+            16,
+            8
+          ],
+          [
+            20,
+            9,
+            17,
+            16,
+            18,
+            21,
+            135,
+            32
+          ],
+          [
+            3,
+            8,
+            13,
+            5,
+            8,
+            9,
+            19,
+            202
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4988344988344988,
+        "macro_precision": 0.4852333103241856,
+        "macro_recall": 0.49799091544374563,
+        "macro_f1": 0.4869591605137539,
+        "weighted_f1": 0.4876432199530664,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5964912280701754,
+            "recall": 0.6296296296296297,
+            "f1": 0.6126126126126126,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.42857142857142855,
+            "recall": 0.2777777777777778,
+            "f1": 0.33707865168539325,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.5454545454545454,
+            "recall": 0.6666666666666666,
+            "f1": 0.6,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.6078431372549019,
+            "recall": 0.5849056603773585,
+            "f1": 0.5961538461538461,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.5,
+            "recall": 0.48148148148148145,
+            "f1": 0.49056603773584906,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.2978723404255319,
+            "recall": 0.2641509433962264,
+            "f1": 0.28,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.3,
+            "recall": 0.2830188679245283,
+            "f1": 0.2912621359223301,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.6056338028169014,
+            "recall": 0.7962962962962963,
+            "f1": 0.688,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            34,
+            5,
+            1,
+            4,
+            3,
+            1,
+            5,
+            1
+          ],
+          [
+            4,
+            15,
+            6,
+            5,
+            6,
+            11,
+            3,
+            4
+          ],
+          [
+            1,
+            1,
+            36,
+            0,
+            8,
+            1,
+            7,
+            0
+          ],
+          [
+            5,
+            1,
+            0,
+            31,
+            1,
+            10,
+            4,
+            1
+          ],
+          [
+            1,
+            4,
+            8,
+            0,
+            26,
+            0,
+            4,
+            11
+          ],
+          [
+            8,
+            4,
+            6,
+            7,
+            2,
+            14,
+            7,
+            5
+          ],
+          [
+            3,
+            3,
+            8,
+            4,
+            5,
+            9,
+            15,
+            6
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            1,
+            1,
+            5,
+            43
+          ]
+        ]
+      }
+    },
+    {
+      "model": "RBFSVM",
+      "variant": "C=1-gamma=0.1",
+      "parameters": {
+        "C": 1.0,
+        "gamma": 0.1
+      },
+      "configuration": {
+        "pipeline": [
+          "scaler",
+          "classifier"
+        ],
+        "estimator": "SVC",
+        "parameters": {
+          "C": 1.0,
+          "class_weight": null,
+          "gamma": 0.1,
+          "kernel": "rbf",
+          "max_iter": -1,
+          "random_state": 42
+        }
+      },
+      "training_time_sec": 0.35163659998215735,
+      "training_prediction_time_sec": 0.4263630999485031,
+      "validation_prediction_time_sec": 0.0805685999803245,
+      "warnings": [],
+      "converged": true,
+      "training": {
+        "accuracy": 0.9985968194574368,
+        "macro_precision": 0.9986111111111111,
+        "macro_recall": 0.9985989732626522,
+        "macro_f1": 0.9985998515473032,
+        "weighted_f1": 0.9985994259076458,
+        "per_class": {
+          "Electronic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 266
+          },
+          "Experimental": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 266
+          },
+          "Folk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 268
+          },
+          "Hip-Hop": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 268
+          },
+          "Instrumental": {
+            "precision": 1.0,
+            "recall": 0.9962406015037594,
+            "f1": 0.9981167608286252,
+            "support": 266
+          },
+          "International": {
+            "precision": 1.0,
+            "recall": 0.9962825278810409,
+            "f1": 0.9981378026070763,
+            "support": 269
+          },
+          "Pop": {
+            "precision": 1.0,
+            "recall": 0.996268656716418,
+            "f1": 0.9981308411214953,
+            "support": 268
+          },
+          "Rock": {
+            "precision": 0.9888888888888889,
+            "recall": 1.0,
+            "f1": 0.994413407821229,
+            "support": 267
+          }
+        },
+        "confusion_matrix": [
+          [
+            266,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            266,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            268,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            268,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            265,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            268,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            267,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            267
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.3613053613053613,
+        "macro_precision": 0.4476993971118016,
+        "macro_recall": 0.360630677847659,
+        "macro_f1": 0.36471095563067596,
+        "weighted_f1": 0.36492814951534636,
+        "per_class": {
+          "Electronic": {
+            "precision": 0.5769230769230769,
+            "recall": 0.2777777777777778,
+            "f1": 0.375,
+            "support": 54
+          },
+          "Experimental": {
+            "precision": 0.3548387096774194,
+            "recall": 0.2037037037037037,
+            "f1": 0.25882352941176473,
+            "support": 54
+          },
+          "Folk": {
+            "precision": 0.42857142857142855,
+            "recall": 0.3333333333333333,
+            "f1": 0.375,
+            "support": 54
+          },
+          "Hip-Hop": {
+            "precision": 0.71875,
+            "recall": 0.4339622641509434,
+            "f1": 0.5411764705882353,
+            "support": 53
+          },
+          "Instrumental": {
+            "precision": 0.20526315789473684,
+            "recall": 0.7222222222222222,
+            "f1": 0.319672131147541,
+            "support": 54
+          },
+          "International": {
+            "precision": 0.4090909090909091,
+            "recall": 0.16981132075471697,
+            "f1": 0.24,
+            "support": 53
+          },
+          "Pop": {
+            "precision": 0.2631578947368421,
+            "recall": 0.18867924528301888,
+            "f1": 0.21978021978021978,
+            "support": 53
+          },
+          "Rock": {
+            "precision": 0.625,
+            "recall": 0.5555555555555556,
+            "f1": 0.5882352941176471,
+            "support": 54
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            2,
+            1,
+            2,
+            27,
+            2,
+            4,
+            1
+          ],
+          [
+            1,
+            11,
+            3,
+            1,
+            30,
+            2,
+            3,
+            3
+          ],
+          [
+            0,
+            1,
+            18,
+            0,
+            27,
+            1,
+            7,
+            0
+          ],
+          [
+            5,
+            4,
+            1,
+            23,
+            13,
+            4,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            0,
+            39,
+            0,
+            1,
+            9
+          ],
+          [
+            2,
+            2,
+            4,
+            4,
+            23,
+            9,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            10,
+            2,
+            19,
+            4,
+            10,
+            1
+          ],
+          [
+            0,
+            4,
+            3,
+            0,
+            12,
+            0,
+            5,
+            30
+          ]
+        ]
+      }
+    }
+  ],
+  "visualization": "phase4_hyperparameter_comparison.png"
+}

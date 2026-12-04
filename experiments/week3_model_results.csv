@@ -1,0 +1,3 @@
+model,training_accuracy,validation_accuracy,validation_macro_precision,validation_macro_recall,validation_macro_f1,validation_weighted_f1,training_time_sec,training_prediction_time_sec,validation_prediction_time_sec
+DummyClassifier,0.125818522,0.1235431235,0.01544289044,0.125,0.02748962656,0.02716923464,0.03319479991,0.0004565999843,0.0003169000847
+LogisticRegression,0.5332086062,0.4475524476,0.4321662424,0.4468902865,0.4369678489,0.4375478421,0.2197852001,0.003477699938,0.001910699997

@@ -1,0 +1,45 @@
+{
+  "selection_stage": "pre-test",
+  "generated_at_utc": "2026-11-28T10:08:00+00:00",
+  "selected_model": "RBFSVM",
+  "configuration": {
+    "pipeline": [
+      "StandardScaler",
+      "SVC"
+    ],
+    "C": 1.0,
+    "kernel": "rbf",
+    "gamma": "scale",
+    "class_weight": null,
+    "random_state": 42,
+    "cache_size": 512
+  },
+  "selection_metric": "validation macro F1",
+  "classes": [
+    "Electronic",
+    "Experimental",
+    "Folk",
+    "Hip-Hop",
+    "Instrumental",
+    "International",
+    "Pop",
+    "Rock"
+  ],
+  "validation_metrics": {
+    "accuracy": 0.5058275058275058,
+    "macro_precision": 0.49272285902572076,
+    "macro_recall": 0.5049350714423572,
+    "macro_f1": 0.4941114572524037,
+    "weighted_f1": 0.4948156179110951
+  },
+  "validation_train_accuracy_gap": 0.2228909226102865,
+  "rationale": "Selected using validation results only. The original RBF SVM had the highest validation macro F1 of all Phase 3 models and Phase 4 tested configurations (0.4941). Its closest tuned alternative (C=1, gamma=0.01) scored 0.4870, a small decrease, with similar prediction cost. The standard gamma='scale' configuration is simpler and marginally stronger. Its train-validation gap (0.2229) is notable but materially smaller than the original Random Forest's 0.5431 gap; the model also has practical CPU fit and prediction time. Linear models are much faster but had lower validation macro F1. No test data or test results were used.",
+  "compared_validation_candidates": 15,
+  "test_data_used": false,
+  "source_results": [
+    "experiments/week3_model_comparison.json",
+    "experiments/week3_hyperparameter_results.json",
+    "reports/week3/model_comparison.md",
+    "reports/week3/hyperparameter_optimization.md"
+  ]
+}

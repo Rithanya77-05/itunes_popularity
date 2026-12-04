@@ -1,0 +1,62 @@
+project:
+  name: ArtistPulse
+  version: 0.1.0
+  seed: 42
+
+paths:
+  root_dir: "."
+  data_dir: "data"
+  raw_data_dir: "data/raw"
+  fma_dir: "data/raw/fma"
+  processed_dir: "data/processed"
+  mtg_jamendo_dir: "data/raw/mtg_jamendo"
+  manifests_dir: "data/manifests"
+  reports_dir: "reports/week1"
+  figures_dir: "reports/week1/visualizations"
+  week2_reports_dir: "reports/week2"
+  week2_figures_dir: "reports/week2/visualizations"
+  logs_dir: "logs"
+  ffmpeg_bin_dir: "tools/ffmpeg/bin"
+
+datasets:
+  fma:
+    metadata_url: "https://os.unil.cloud.switch.ch/fma/fma_metadata.zip"
+    metadata_sha1: "f0df49ffe5f2a6008d7dc83c6915b31835dfe733"
+    metadata_zip: "data/raw/fma/fma_metadata.zip"
+    metadata_extract_dir: "data/raw/fma/fma_metadata"
+    small_url: "https://os.unil.cloud.switch.ch/fma/fma_small.zip"
+    small_sha1: "ade154f733639d52e35e32f5593efe5be76c6d70"
+    small_zip: "data/raw/fma/fma_small.zip"
+    small_extract_dir: "data/raw/fma/fma_small"
+  mtg_jamendo:
+    moodtheme_tsv_url: "https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/master/data/autotagging_moodtheme.tsv"
+    license_url: "https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/master/LICENSE"
+    readme_url: "https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/master/README.md"
+    metadata_dir: "data/raw/mtg_jamendo/metadata"
+
+audio:
+  sample_rate: 22050
+  mono: true
+  clip_duration_sec: 30.0
+  min_valid_duration_sec: 1.0
+  normalization: "peak"
+  segmentation_mode: "whole_track"
+  segment_duration_sec: 10.0
+
+features:
+  n_mfcc: 13
+  n_chroma: 12
+  n_fft: 2048
+  hop_length: 512
+  n_workers: 8
+  output_parquet: "data/processed/fma_features.parquet"
+  output_csv: "data/processed/fma_features.csv"
+
+selection:
+  n_per_genre: 375
+  max_tracks_per_artist: 10
+  total_target: 3000
+
+logging:
+  level: "INFO"
+  log_file: "logs/artistpulse.log"
